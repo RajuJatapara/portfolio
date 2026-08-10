@@ -1,491 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rajesh Jatapara - Resume</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS for grid/utilities -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Inter Font (Clean and ATS-friendly) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #2563EB;
-            --primary-dark: #1d4ed8;
-            --text-main: #1e293b;
-            --text-light: #475569;
-            --bg-sidebar: #0f172a;
-            --text-sidebar: #f8fafc;
-            --text-sidebar-muted: #94a3b8;
-            --border: #e2e8f0;
-            --page-bg: #e2e8f0;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
         body {
             font-family: 'Inter', sans-serif;
-            color: var(--text-main);
-            background-color: var(--page-bg);
-            line-height: 1.5;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        /* A4 Page Styling */
-        .page-wrapper {
-            display: flex;
-            justify-content: center;
-            padding: 40px 20px;
+            background-color: #f1f5f9;
+            color: #334155;
+            line-height: 1.6;
         }
 
         .resume-container {
-            width: 210mm;
-            min-height: 297mm;
-            background: white;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: row;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Left Sidebar */
-        .sidebar {
-            width: 32%;
-            background-color: var(--bg-sidebar);
-            color: var(--text-sidebar);
-            padding: 40px 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .profile-img-container {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .profile-img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 4px solid rgba(255,255,255,0.1);
-            object-fit: cover;
-        }
-
-        .sidebar-section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-bottom: 2px solid rgba(255,255,255,0.1);
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-            color: var(--text-sidebar);
-            font-weight: 600;
-        }
-
-        .contact-list {
-            list-style: none;
-            font-size: 13px;
-            color: var(--text-sidebar-muted);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .contact-list li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .contact-list i {
-            color: var(--primary);
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-
-        .skills-list {
-            list-style: none;
-            font-size: 13px;
-            color: var(--text-sidebar-muted);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .skills-list h4 {
-            color: var(--text-sidebar);
-            margin-top: 10px;
-            margin-bottom: 5px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .skill-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .skill-item::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--primary);
-            border-radius: 50%;
-        }
-
-        /* Right Main Content */
-        .main-content {
-            width: 68%;
-            padding: 40px 40px;
+            max-width: 850px;
+            margin: 40px auto;
             background: #ffffff;
+            padding: 50px 60px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-top: 6px solid #0284c7;
+            /* Professional Blue Accent */
         }
 
-        .header {
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 42px;
+        /* ATS parsers love clear standard headings like h1, h2, h3 */
+        .resume-header h1 {
             font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.1;
+            color: #0f172a;
             margin-bottom: 5px;
-            text-transform: uppercase;
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
         }
 
-        .header h2 {
-            font-size: 20px;
-            font-weight: 500;
-            color: var(--primary);
-            letter-spacing: 1px;
+        .resume-header .role {
+            color: #0284c7;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
         }
 
-        .main-section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-main);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 5px;
-            margin-bottom: 20px;
-            position: relative;
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 25px;
         }
 
-        .main-section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background: var(--primary);
+        .contact-info a {
+            color: #475569;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .summary {
-            font-size: 14px;
-            color: var(--text-light);
-            margin-bottom: 35px;
+        .contact-info a:hover {
+            color: #0284c7;
+        }
+
+        .summary-text {
+            font-size: 1rem;
+            color: #334155;
             text-align: justify;
+            margin-bottom: 0;
         }
 
-        .timeline-item {
-            margin-bottom: 22px;
-            position: relative;
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .item-group {
+            margin-bottom: 25px;
+        }
+
+        .item-group:last-child {
+            margin-bottom: 0;
         }
 
         .item-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 5px;
+            align-items: baseline;
+            margin-bottom: 8px;
         }
 
         .item-title {
-            font-size: 16px;
             font-weight: 700;
-            color: var(--text-main);
+            font-size: 1.1rem;
+            color: #1e293b;
         }
 
         .item-subtitle {
-            font-size: 14px;
             font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 5px;
+            color: #0284c7;
+            font-size: 1rem;
         }
 
         .item-date {
-            font-size: 13px;
-            color: var(--text-light);
+            font-size: 0.9rem;
+            color: #64748b;
             font-weight: 500;
-            background: #f1f5f9;
-            padding: 2px 8px;
-            border-radius: 4px;
         }
 
-        .item-desc {
-            font-size: 13.5px;
-            color: var(--text-light);
-            margin: 0;
-        }
-        
-        .item-desc-list {
-            padding-left: 15px;
-            font-size: 13.5px;
-            color: var(--text-light);
-            margin-top: 5px;
-        }
-        
-        .item-desc-list li {
-            margin-bottom: 3px;
+        .bullet-list {
+            padding-left: 20px;
+            margin-bottom: 0;
         }
 
-        .tech-stack {
-            font-size: 12.5px;
-            color: var(--text-main);
+        .bullet-list li {
+            margin-bottom: 6px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .skills-table {
+            width: 100%;
+        }
+
+        .skills-table td {
+            padding: 8px 0;
+            vertical-align: top;
+        }
+
+        .skills-table td.category {
             font-weight: 600;
-            margin-top: 8px;
-            display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
+            color: #1e293b;
+            width: 25%;
+            font-size: 0.95rem;
         }
 
-        .tech-stack span {
-            background: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 3px;
-            border: 1px solid var(--border);
+        .skills-table td.technologies {
+            color: #475569;
+            font-size: 0.95rem;
         }
 
-        /* Action bar for printing */
-        .action-bar {
+        .action-buttons {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
         }
 
-        .btn-print {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 16px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .btn-print:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
-        }
-
-        /* Print Styles */
+        /* Print Media Query for PDF Generation */
         @media print {
             @page {
-                size: A4;
-                margin: 0;
+                margin: 0.8cm 1cm;
+                /* Keep balanced margins */
             }
-            
+
             body {
-                background: white;
-                padding: 0;
-                margin: 0;
-            }
-            
-            .page-wrapper {
-                padding: 0;
-                display: block;
+                background: #fff;
+                font-size: 12.5px;
+                /* Sweet spot font size */
+                line-height: 1.45;
+                /* Slightly tighter spacing */
+                -webkit-print-color-adjust: exact;
+                /* Preserve colors */
+                print-color-adjust: exact;
             }
 
             .resume-container {
-                width: 210mm;
-                height: 297mm;
-                min-height: 297mm;
+                margin: 0;
+                padding: 0;
                 box-shadow: none;
                 border: none;
-                margin: 0;
-                page-break-inside: avoid;
+                max-width: 100%;
             }
 
-            .action-bar {
+            .resume-header h1 {
+                font-size: 24px;
+                margin-bottom: 2px;
+            }
+
+            .resume-header .role {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .contact-info {
+                font-size: 11.5px;
+                margin-bottom: 16px;
+                gap: 10px 15px;
+            }
+
+            .summary-text {
+                font-size: 12.5px;
+            }
+
+            .section-title {
+                font-size: 14px;
+                margin-top: 15px;
+                margin-bottom: 10px;
+                padding-bottom: 4px;
+                border-width: 2px;
+            }
+
+            .item-group {
+                margin-bottom: 12px;
+            }
+
+            .item-header {
+                margin-bottom: 5px;
+            }
+
+            .item-title {
+                font-size: 13px;
+            }
+
+            .item-subtitle,
+            .item-date {
+                font-size: 12px;
+            }
+
+            .bullet-list li {
+                font-size: 12px;
+                margin-bottom: 3px;
+            }
+
+            .skills-table td {
+                padding: 5px 0;
+            }
+
+            .skills-table td.category,
+            .skills-table td.technologies {
+                font-size: 12.5px;
+            }
+
+            .action-buttons {
                 display: none !important;
+            }
+
+            /* Ensure links look normal in print */
+            a {
+                color: #475569 !important;
+                text-decoration: none !important;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="action-bar">
-        <button class="btn-print" onclick="window.print()">
-            <i class="fas fa-print"></i> Download / Print PDF
+    <!-- Download / Print Button (Hidden during print) -->
+    <div class="action-buttons">
+        <button onclick="window.print()" class="btn btn-primary shadow-lg rounded-pill px-4 py-2 fw-semibold">
+            <i class="fas fa-file-pdf me-2"></i> Save as PDF
         </button>
+        <a href="index.html" class="btn btn-dark shadow-lg rounded-pill px-4 py-2 fw-semibold">
+            <i class="fas fa-arrow-left me-2"></i> Back to Portfolio
+        </a>
     </div>
 
-    <div class="page-wrapper">
-        <div class="resume-container">
-            
-            <!-- Left Sidebar -->
-            <div class="sidebar">
-                <div class="profile-img-container">
-                    <img src="https://ui-avatars.com/api/?name=Rajesh+Jatapara&size=512&background=2563EB&color=fff" alt="Rajesh Jatapara" class="profile-img">
-                </div>
+    <!-- Resume Content (ATS Friendly Structure) -->
+    <main class="resume-container">
 
-                <div class="sidebar-section">
-                    <h3 class="sidebar-section-title">Contact</h3>
-                    <ul class="contact-list">
-                        <li><i class="fas fa-phone-alt"></i> +91 6356239260</li>
-                        <li><i class="fas fa-envelope"></i> rajeshjjatapara@gmail.com</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat</li>
-                        <li><i class="fab fa-linkedin"></i> linkedin.com/in/rajeshjatapara</li>
-                    </ul>
-                </div>
-
-                <div class="sidebar-section">
-                    <h3 class="sidebar-section-title">Skills</h3>
-                    
-                    <ul class="skills-list">
-                        <h4>Backend</h4>
-                        <li class="skill-item">Core PHP</li>
-                        <li class="skill-item">REST API Development</li>
-                        <li class="skill-item">MySQL Database</li>
-                        <li class="skill-item">cURL & Integrations</li>
-                        <li class="skill-item">OOP & MVC Architecture</li>
-                        
-                        <h4>Frontend</h4>
-                        <li class="skill-item">HTML5, CSS3, JS</li>
-                        <li class="skill-item">jQuery & AJAX</li>
-                        <li class="skill-item">Bootstrap 5</li>
-                        
-                        <h4>Tools</h4>
-                        <li class="skill-item">Git & GitHub</li>
-                        <li class="skill-item">Postman</li>
-                        <li class="skill-item">Composer</li>
-                    </ul>
-                </div>
-                
-                <div class="sidebar-section">
-                    <h3 class="sidebar-section-title">Languages</h3>
-                    <ul class="contact-list" style="gap: 5px;">
-                        <li>English (Professional)</li>
-                        <li>Hindi (Fluent)</li>
-                        <li>Gujarati (Native)</li>
-                    </ul>
-                </div>
+        <!-- HEADER -->
+        <header class="resume-header">
+            <h1>Rajesh Jatapara</h1>
+            <div class="role">PHP / Full Stack Developer</div>
+            <div class="contact-info">
+                <a href="mailto:rajeshjjatapara@gmail.com"><i class="fas fa-envelope"></i> rajeshjjatapara@gmail.com</a>
+                <a href="tel:+916356239260"><i class="fas fa-phone"></i> +91 63562 39260</a>
+                <a href="https://rajujatapara.github.io/portfolio/" target="_blank"><i class="fas fa-globe"></i>
+                    Portfolio</a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <!-- Replace # with actual link -->
+                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a> <!-- Replace # with actual link -->
+                <span><i class="fas fa-map-marker-alt"></i>Ahmedabad, Gujarat</span>
             </div>
+        </header>
 
-            <!-- Right Main Content -->
-            <div class="main-content">
-                <div class="header">
-                    <h1>Rajesh Jatapara</h1>
-                    <h2>PHP Developer</h2>
-                </div>
+        <!-- PROFESSIONAL SUMMARY -->
+        <section>
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary-text">
+                Results-driven Full Stack PHP Developer with over 3 years of hands-on experience designing, developing,
+                and maintaining scalable web applications, dynamic admin panels, and robust backend architectures.
+                Expertise in core PHP, MVC frameworks, database optimization, and modern frontend integration (HTML,
+                CSS, JS, Bootstrap). Adept at building secure RESTful APIs and responsive user interfaces to deliver
+                high-quality, end-to-end software solutions.
+            </p>
+        </section>
 
-                <div class="summary">
-                    Dedicated PHP Developer with over 3 years of hands-on experience in designing, developing, and maintaining complex web applications. Expertise in creating efficient server-side logic, developing secure RESTful APIs, and optimizing database architectures. Passionate about delivering high-quality, scalable software solutions.
-                </div>
+        <!-- SKILLS -->
+        <section>
+            <h2 class="section-title">Technical Skills</h2>
+            <table class="skills-table border-0">
+                <tr>
+                    <td class="category">Backend / Logic:</td>
+                    <td class="technologies">Core PHP, Object-Oriented Programming (OOP), MVC Architecture, RESTful
+                        APIs, cURL</td>
+                </tr>
+                <tr>
+                    <td class="category">Databases:</td>
+                    <td class="technologies">MySQL, Database Design & Optimization, phpMyAdmin</td>
+                </tr>
+                <tr>
+                    <td class="category">Frontend:</td>
+                    <td class="technologies">HTML5, CSS3, JavaScript, jQuery, AJAX, Bootstrap 5</td>
+                </tr>
+                <tr>
+                    <td class="category">Tools & DevOps:</td>
+                    <td class="technologies">Git, GitHub, Postman, Composer, Docker, Redis, Linux, XAMPP, VS Code</td>
+                </tr>
+            </table>
+        </section>
 
-                <h3 class="main-section-title">Experience</h3>
-                <div class="timeline-item">
-                    <div class="item-header">
+        <!-- EXPERIENCE -->
+        <section>
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div>
                         <div class="item-title">PHP Developer</div>
-                        <div class="item-date">Aug 2023 - Present</div>
+                        <div class="item-subtitle">Communities Heritage Limited</div>
                     </div>
-                    <div class="item-subtitle">Communities Heritage Limited, Ahmedabad</div>
-                    <ul class="item-desc-list">
-                        <li>Developing and maintaining robust web applications and internal tools.</li>
-                        <li>Designing and optimizing MySQL database schemas for high performance.</li>
-                        <li>Creating and documenting secure RESTful APIs for mobile and frontend integration.</li>
-                        <li>Collaborating with cross-functional teams to drive continuous improvement in the lifecycle.</li>
-                    </ul>
+                    <div class="item-date">August 2023 &ndash; Present</div>
                 </div>
-
-                <h3 class="main-section-title">Key Projects</h3>
-                
-                <div class="timeline-item">
-                    <div class="item-header">
-                        <div class="item-title">Smart Society Management System</div>
-                    </div>
-                    <p class="item-desc">A comprehensive system to manage residential societies, including member management, maintenance tracking, and complaint resolution.</p>
-                    <div class="tech-stack">
-                        <span>PHP</span> <span>MySQL</span> <span>Bootstrap</span> <span>AJAX</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="item-header">
-                        <div class="item-title">HRMS & Recruitment Management System</div>
-                    </div>
-                    <p class="item-desc">End-to-end recruitment lifecycle tool handling job postings, applicant tracking, attendance tracking, and automated interview scheduling.</p>
-                    <div class="tech-stack">
-                        <span>Core PHP</span> <span>MVC</span> <span>MySQL</span> <span>APIs</span>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="item-header">
-                        <div class="item-title">Solar PTW & Plant Maintenance System</div>
-                    </div>
-                    <p class="item-desc">Permit-To-Work (PTW) generation system for solar plant engineers with automated daily report generation and task tracking features.</p>
-                    <div class="tech-stack">
-                        <span>PHP</span> <span>MySQL</span> <span>jQuery</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="item-header">
-                        <div class="item-title">Equipment Management System</div>
-                    </div>
-                    <p class="item-desc">Inventory tracking solution for equipment lifecycle, maintenance schedules, and allocation for large enterprises.</p>
-                    <div class="tech-stack">
-                        <span>PHP</span> <span>MySQL</span> <span>AJAX</span>
-                    </div>
-                </div>
-                
-                <div class="timeline-item" style="margin-bottom: 0;">
-                    <div class="item-header">
-                        <div class="item-title">Tiffin Service Management System</div>
-                    </div>
-                    <p class="item-desc">Customer portal for subscribing to meal plans, managing daily deliveries, and automated billing generation.</p>
-                    <div class="tech-stack">
-                        <span>HTML/CSS</span> <span>PHP</span> <span>MySQL</span>
-                    </div>
-                </div>
-
-                <h3 class="main-section-title" style="margin-top: 15px;">Education</h3>
-                <div class="timeline-item" style="margin-bottom: 0;">
-                    <div class="item-header">
-                        <div class="item-title">Bachelor of Computer Applications (BCA)</div>
-                        <div class="item-date">2020 &ndash; 2023</div>
-                    </div>
-                    <div class="item-subtitle">Saurashtra University, Rajkot</div>
-                    <p class="item-desc">Relevant coursework in Computer Science, Database Systems, and Web Technologies.</p>
-                </div>
-
+                <ul class="bullet-list">
+                    <li>Spearhead the backend development of core company products including a comprehensive
+                        <strong>Smart Society Management System</strong> and an <strong>HRMS (Human Resource Management
+                            System)</strong>.</li>
+                    <li>Design and develop robust, secure RESTful APIs to power both web and mobile platforms for these
+                        flagship products.</li>
+                    <li>Optimize complex MySQL database schemas and queries to handle growing data and user bases with
+                        minimal latency.</li>
+                    <li>Collaborate closely with frontend teams in an agile environment to deliver scalable,
+                        user-centric features.</li>
+                </ul>
             </div>
-            
-        </div>
-    </div>
+
+
+        </section>
+
+        <!-- PERSONAL PROJECTS -->
+        <section>
+            <h2 class="section-title">Personal Projects</h2>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div class="item-title">Tiffin Service Management</div>
+                    <div class="item-date">PHP, MySQL, Bootstrap</div>
+                </div>
+                <ul class="bullet-list">
+                    <li>Developed a web application to streamline the daily operations of a tiffin delivery service.
+                    </li>
+                    <li>Implemented features for customer subscription management, order tracking, and automated billing
+                        records.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div class="item-title">Asset Management System</div>
+                    <div class="item-date">PHP, MVC, MySQL</div>
+                </div>
+                <ul class="bullet-list">
+                    <li>Built an end-to-end asset tracking solution facilitating the monitoring of hardware and software
+                        resources.</li>
+                    <li>Created advanced reporting modules and dashboard analytics to track depreciation and allocation
+                        history.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div class="item-title">Digital Utility Tools</div>
+                    <div class="item-date">HTML, CSS, JavaScript, Netlify</div>
+                </div>
+                <ul class="bullet-list">
+                    <li>Created a suite of web-based digital utility tools hosted at <a
+                            href="https://rajutools.netlify.app/" target="_blank">rajutools.netlify.app</a>.</li>
+                    <li>Developed entirely using client-side JavaScript for fast, instant results without requiring
+                        server-side processing.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+            <h2 class="section-title">Education</h2>
+            <div class="item-group mb-0">
+                <div class="item-header mb-1">
+                    <div>
+                        <div class="item-title">Bachelor of Computer Applications (BCA)</div>
+                        <div class="item-subtitle">Saurashtra University, Rajkot</div>
+                    </div>
+                    <div class="item-date">2020 &ndash; 2023</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
 </body>
+
 </html>

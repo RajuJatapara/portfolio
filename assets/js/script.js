@@ -16,57 +16,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== THEME TOGGLE =====
     const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    
-    // Check for saved theme preference or default to dark mode
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
-    if (savedTheme === 'light') {
-        document.body.classList.add('light-mode');
-        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    if (themeToggle) {
+        // Check for saved theme preference or default to dark mode
+        const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLightMode = document.body.classList.contains('light-mode');
+            
+            // Toggle icon
+            themeToggle.innerHTML = isLightMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            
+            // Save preference
+            localStorage.setItem('portfolio-theme', isLightMode ? 'light' : 'dark');
+        });
     }
-    
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('light-mode');
-        const isLightMode = document.body.classList.contains('light-mode');
-        localStorage.setItem('portfolio-theme', isLightMode ? 'light' : 'dark');
-        themeToggle.innerHTML = isLightMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    });
 
     // ===== FLOATING PARTICLES =====
     const particlesContainer = document.getElementById('particles-container');
-    const particleCount = window.innerWidth > 768 ? 50 : 25;
-    
-    function createParticles() {
-        particlesContainer.innerHTML = '';
-        for (let i = 0; i < particleCount; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            
-            const size = Math.random() * 100 + 20;
-            const x = Math.random() * window.innerWidth;
-            const y = Math.random() * window.innerHeight;
-            const duration = Math.random() * 20 + 30;
-            const delay = Math.random() * 5;
-            
-            particle.style.cssText = `
-                width: ${size}px;
-                height: ${size}px;
-                left: ${x}px;
-                top: ${y}px;
-                opacity: ${Math.random() * 0.5 + 0.1};
-                animation: float-particle ${duration}s linear ${delay}s infinite;
-            `;
-            
-            particlesContainer.appendChild(particle);
+    if (particlesContainer) {
+        const particleCount = window.innerWidth > 768 ? 50 : 25;
+        
+        function createParticles() {
+            particlesContainer.innerHTML = '';
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 100 + 20;
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const duration = Math.random() * 20 + 30;
+                const delay = Math.random() * 5;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    opacity: ${Math.random() * 0.5 + 0.1};
+                    animation: float-particle ${duration}s linear ${delay}s infinite;
+                `;
+                
+                particlesContainer.appendChild(particle);
+            }
         }
-    }
-    
-    createParticles();
-    
-    // Recreate particles on window resize
-    window.addEventListener('resize', () => {
+        
         createParticles();
-    });
+        
+        // Recreate particles on window resize
+        window.addEventListener('resize', () => {
+            createParticles();
+        });
+    }
 
     
     // Preloader
@@ -128,13 +134,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Sticky Navbar with Enhanced Effects
     const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
 
     // Custom Scrollspy & Smooth Scrolling
     const sections = document.querySelectorAll("section[id]");
@@ -481,4 +489,92 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 800);
         });
     }
+
+    // ===== PROGRESS BAR ANIMATION =====
+    const progressBars = document.querySelectorAll('.progress-bar');
+    const progressObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                const targetWidth = bar.getAttribute('data-width');
+                // Use a slight delay so it happens smoothly after scroll
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 100);
+                observer.unobserve(bar);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    progressBars.forEach(bar => {
+        progressObserver.observe(bar);
+    });
 });
+
+// Custom Cursor Logic
+const cursor = document.querySelector('.custom-cursor');
+const cursorFollower = document.querySelector('.custom-cursor-follower');
+
+if (cursor && cursorFollower) {
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        
+        setTimeout(() => {
+            cursorFollower.style.left = e.clientX + 'px';
+            cursorFollower.style.top = e.clientY + 'px';
+        }, 50); // slight delay for smooth trailing
+    });
+
+    document.querySelectorAll('a, button, .filter-btn, .color-btn, .project-item, .stat-card, .glass-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursorFollower.classList.add('hover-active');
+        });
+        el.addEventListener('mouseleave', () => {
+            cursorFollower.classList.remove('hover-active');
+        });
+    });
+}
+
+// Particles.js Initialization
+if(document.getElementById('particles-js')) {
+    particlesJS('particles-js', {
+      "particles": {
+        "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#8b5cf6" }, // Accent color
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.3, "random": false, "anim": { "enable": false } },
+        "size": { "value": 3, "random": true, "anim": { "enable": false } },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#8b5cf6",
+          "opacity": 0.2,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 2,
+          "direction": "none",
+          "random": false,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false,
+          "attract": { "enable": false }
+        }
+      },
+      "interactivity": {
+        "detect_on": "window",
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+}
