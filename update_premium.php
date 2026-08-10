@@ -1,7 +1,7 @@
 <?php
 $html = file_get_contents('index.html');
-$css = file_get_contents('style.css');
-$js = file_get_contents('script.js');
+$css = file_get_contents('assets/css/style.css');
+$js = file_get_contents('assets/js/script.js');
 
 // 1. Preloader
 $preloader = <<<HTML
@@ -63,7 +63,7 @@ if (strpos($html, 'id="terminal-typewriter"') === false) {
 
 // 4. Vanilla Tilt
 if (strpos($html, 'vanilla-tilt.min.js') === false) {
-    $html = str_replace('<script src="script.js"></script>', '<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>' . "\n    <script src=\"script.js\"></script>", $html);
+    $html = str_replace('<script src="assets/js/script.js"></script>', '<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>' . "\n    <script src=\"assets/js/script.js\"></script>", $html);
 }
 
 // 5. Project Filtering
@@ -242,7 +242,7 @@ $css_additions = <<<CSS
 CSS;
 
 if (strpos($css, '/* Preloader */') === false) {
-    file_put_contents('style.css', $css . "\n" . $css_additions);
+    file_put_contents('assets/css/style.css', $css . "\n" . $css_additions);
 }
 
 // Update Script.js
@@ -262,7 +262,7 @@ $js_additions = <<<JS
     const createAdvancedCursor = () => {
         const glowCursor = document.createElement('div');
         glowCursor.className = 'glow-cursor';
-        glowCursor.style.cssText = `
+        glowCursor.assets/css/style.cssText = `
             position: fixed;
             width: 30px;
             height: 30px;
@@ -449,7 +449,7 @@ JS;
 if (strpos($js, 'Theme Color Customizer') === false) {
     $js = preg_replace('/\}\);\s*$/s', $js_more . "\n});", $js);
 }
-file_put_contents('script.js', $js);
+file_put_contents('assets/js/script.js', $js);
 
 echo "Premium updates completed.\n";
 ?>

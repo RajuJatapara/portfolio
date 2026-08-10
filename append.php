@@ -26,6 +26,6 @@ textarea.glass-input:-webkit-autofill:focus {
 }
 
 CSS;
-file_put_contents('style.css', $css, FILE_APPEND);
+file_put_contents('assets/css/style.css', $css, FILE_APPEND);
 echo "CSS Appended successfully.";
 ?>

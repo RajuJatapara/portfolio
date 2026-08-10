@@ -1,5 +1,5 @@
 <?php
-$css = file_get_contents('style.css');
+$css = file_get_contents('assets/css/style.css');
 
 $vars_block = <<<EOT
 /* CSS Variables for Premium Modern Theme */
@@ -164,6 +164,6 @@ body.light-mode .project-overlay {
 EOT;
 $css = preg_replace('/\.project-overlay\s*\{.*?\}/s', $overlay, $css);
 
-file_put_contents('style.css', $css);
-echo "Updated style.css\n";
+file_put_contents('assets/css/style.css', $css);
+echo "Updated assets/css/style.css\n";
 ?>

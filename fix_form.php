@@ -115,8 +115,8 @@ HTML;
 $html = substr_replace($html, $newContactSection, $contactStart, $contactEnd - $contactStart);
 file_put_contents('index.html', $html);
 
-// Now update script.js WhatsApp logic
-$js = file_get_contents('script.js');
+// Now update assets/js/script.js WhatsApp logic
+$js = file_get_contents('assets/js/script.js');
 
 $newContactLogic = <<<JS
     // Contact Form Validation & WhatsApp API
@@ -177,7 +177,7 @@ $newContactLogic = <<<JS
 JS;
 
 $js = preg_replace('/\/\/ Contact Form Animation.*?\}\);[\s\r\n]*\}/s', $newContactLogic, $js);
-file_put_contents('script.js', $js);
+file_put_contents('assets/js/script.js', $js);
 
 echo "Fix applied successfully.\n";
 ?>

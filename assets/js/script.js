@@ -456,8 +456,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const waText = `*New Inquiry from Portfolio!*%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Subject:* ${subject}%0A*Message:* ${message}`;
                 const waUrl = `https://wa.me/916356239260?text=${waText}`;
                 
-                // Open WhatsApp
-                window.open(waUrl, '_blank');
+                // Show Toast Notification
+                const toastEl = document.getElementById('contactToast');
+                if (toastEl) {
+                    const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+                    toast.show();
+                }
+                
+                // Delay WhatsApp redirect slightly so user sees the success message
+                setTimeout(() => {
+                    window.open(waUrl, '_blank');
+                }, 2000);
 
                 contactForm.reset();
                 contactForm.classList.remove('was-validated');
